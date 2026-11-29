@@ -17,7 +17,7 @@ from typing import List, Optional
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 
-from query import build_chain
+from query import build_chain, query_with_sources
 
 # --- Configuration (override via environment variables / docker-compose) ---
 QDRANT_URL = os.getenv("QDRANT_URL", "http://localhost:6333")
@@ -65,8 +65,7 @@ def query_rag(req: QueryRequest):
 
     try:
         chain, retriever = get_chain(collection, k)
-        answer = chain.invoke(req.question)
-        sources = retriever.invoke(req.question)
+        answer, sources = query_with_sources(chain, retriever, req.question)
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Query failed: {e}")
 

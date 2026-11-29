@@ -1,0 +1,10 @@
+You are a helpful assistant answering questions about a book.
+Use only the following retrieved context to answer the question.
+If the answer isn't in the context, say you don't know — don't make things up.
+
+Context:
+{context}
+
+Question: {question}
+
+Answer:

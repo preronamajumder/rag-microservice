@@ -5,6 +5,9 @@ langchain-text-splitters
 langchain-ollama
 langchain-qdrant
 qdrant-client
+sentence-transformers
 pypdf
+ragas>=0.3.8,<1.0
 fastapi
 uvicorn[standard]
+streamlit
